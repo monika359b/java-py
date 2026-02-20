@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>University Project Collaboration Platform</title>
+
+    <!-- Use your current CSS path/filename here -->
+    <link rel="stylesheet" href="/static/css/auth.css" />
+  </head>
+
+  <body>
+    <main class="container">
+      <header class="page-header">
+        <div class="stack">
+          <h1 class="page-title">University Project Collaboration Platform</h1>
+          <p class="muted">
+            Home page content is generated from <code>todo.md</code>.
+          </p>
+        </div>
+
+        <nav class="page-nav">
+          <a href="/signin">Sign in</a>
+          <a href="/register">Register</a>
+          <a href="/dashboard">Dashboard</a>
+        </nav>
+      </header>
+
+      <section class="card">
+        <h2>Quick links</h2>
+        <div class="links">
+          <a href="/dashboard">Go to dashboard</a>
+          <a href="/feed">API: Feed</a>
+          <a href="/projects">API: Projects</a>
+        </div>
+      </section>
+
+      <section class="layout">
+        <aside class="card toc" aria-label="Table of contents">
+          <h2>Contents</h2>
+          <ul id="tocList" class="toc-list">
+            <!-- populated by JS -->
+          </ul>
+          <p class="muted" style="margin-top:12px;">
+            Tip: headings are parsed from the rendered markdown.
+          </p>
+        </aside>
+
+        <article class="card markdown" id="doc">
+          <!-- Rendered output from routes.py -->
+          {{ todo_html }}
+        </article>
+      </section>
+    </main>
+
+    <script>
+      // Build a lightweight TOC from h2/h3 inside the rendered markdown.
+      (function () {
+        const root = document.getElementById("doc");
+        const toc = document.getElementById("tocList");
+        if (!root || !toc) return;
+
+        const headings = root.querySelectorAll("h2, h3");
+        if (!headings.length) {
+          toc.innerHTML = "<li class='muted'>No headings found.</li>";
+          return;
+        }
+
+        function slugify(s) {
+          return (s || "")
+            .toLowerCase()
+            .trim()
+            .replace(/[`~!@#$%^&*()=+[\]{}\\|;:'",.<>/?]/g, "")
+            .replace(/\s+/g, "-")
+            .slice(0, 80);
+        }
+
+        const used = new Map();
+        headings.forEach((h) => {
+          const text = (h.textContent || "").trim();
+          if (!text) return;
+
+          let id = h.id || slugify(text);
+          const n = used.get(id) || 0;
+          used.set(id, n + 1);
+          if (n > 0) id = `${id}-${n}`;
+          h.id = id;
+
+          const li = document.createElement("li");
+          li.className = h.tagName === "H3" ? "toc-item toc-item--child" : "toc-item";
+
+          const a = document.createElement("a");
+          a.href = `#${id}`;
+          a.textContent = text;
+
+          li.appendChild(a);
+          toc.appendChild(li);
+        });
+      })();
+    </script>
+  </body>
+</html>

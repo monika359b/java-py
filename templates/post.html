@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Post</title>
+    <link rel="stylesheet" href="/static/css/auth.css" />
+    <link rel="stylesheet" href="/static/css/dashboard.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar__left">
+        <a class="brand" href="/dashboard" aria-label="Home">
+          <span class="brand__dot" aria-hidden="true"></span>
+          <span class="brand__text">collab</span>
+        </a>
+      </div>
+      <div class="topbar__center">
+        <div class="search">
+          <span class="search__icon" aria-hidden="true">⌕</span>
+          <input class="search__input" type="search" placeholder="Search (coming soon)" disabled />
+        </div>
+      </div>
+      <div class="topbar__right">
+        <a class="pill" href="/dashboard">Back</a>
+      </div>
+    </header>
+
+    <main class="layout" style="grid-template-columns: 1fr;">
+      <section class="feed">
+        <div id="msg" class="notice" role="status" aria-live="polite"></div>
+        <div id="postRoot" data-post-id="{{ post_id }}"></div>
+      </section>
+    </main>
+
+    <script src="/static/js/post.js"></script>
+  </body>
+</html>

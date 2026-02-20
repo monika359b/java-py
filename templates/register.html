@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Create account</title>
+    <link rel="stylesheet" href="/static/css/auth.css" />
+  </head>
+  <body>
+    <main class="auth-shell">
+      <section class="auth-card">
+        <header class="auth-header">
+          <h1>Create account</h1>
+          <p>Register with email and password.</p>
+        </header>
+
+        <form id="registerForm" class="auth-form" autocomplete="on">
+          <div class="grid2">
+            <label>
+              <span>First name</span>
+              <input name="name" type="text" placeholder="Your Name" required />
+            </label>
+            <label>
+              <span>Last name</span>
+              <input name="lastname" type="text" placeholder="Last Name" />
+            </label>
+          </div>
+
+          <label>
+            <span>Email</span>
+            <input name="email" type="email" placeholder="you@example.com" required />
+          </label>
+
+          <label>
+            <span>Password</span>
+            <input name="password" type="password" placeholder="••••••••" minlength="6" required />
+          </label>
+
+          <button class="btn" type="submit">Create account</button>
+
+          <div id="msg" class="msg" role="status" aria-live="polite"></div>
+
+          <p class="meta">
+            Already have an account? <a href="/signin">Sign in</a>
+          </p>
+        </form>
+      </section>
+    </main>
+
+    <script src="/static/js/auth.js"></script>
+    <script>
+      window.AuthPages.initRegister({ formId: "registerForm", msgId: "msg" });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Sign in</title>
+    <link rel="stylesheet" href="/static/css/auth.css" />
+  </head>
+  <body>
+    <main class="auth-shell">
+      <section class="auth-card">
+        <header class="auth-header">
+          <h1>Welcome back</h1>
+          <p>Sign in to continue.</p>
+        </header>
+
+        <form id="signinForm" class="auth-form" autocomplete="on">
+          <label>
+            <span>Email</span>
+            <input name="email" type="email" placeholder="you@example.com" required />
+          </label>
+
+          <label>
+            <span>Password</span>
+            <input name="password" type="password" placeholder="••••••••" required />
+          </label>
+
+          <button class="btn" type="submit">Sign in</button>
+
+          <div id="msg" class="msg" role="status" aria-live="polite"></div>
+
+          <p class="meta">
+            New here? <a href="/register">Create an account</a>
+          </p>
+        </form>
+      </section>
+    </main>
+
+    <script src="/static/js/auth.js"></script>
+    <script>
+      window.AuthPages.initSignin({ formId: "signinForm", msgId: "msg" });
+    </script>
+  </body>
+</html>
